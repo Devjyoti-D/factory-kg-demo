@@ -101,7 +101,7 @@ C.push(new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "D
 C.push(new Paragraph({ spacing: { after: 240 }, children: [new TextRun({ text: "All results in this plan come from a personal demo I built with made-up factory data and public test datasets. None of it comes from any company's systems.", font: FONT, size: 18, italics: true, color: GREY })] }));
 
 C.push(box("The plan on one page", [
-  P(`**The problem.** Factories collect far more data than they use. In one survey of 1,500 businesses, 68% of the data they held was never put to work ${cite(1)}. Meanwhile, unplanned stops cost the world's 500 largest companies about 11% of their revenue ${cite(2)}. The data that could prevent those stops is often there. People just cannot check it, so they do not act on it.`),
+  P(`**The problem.** Factories collect far more data than they use. Researchers call this unused information \"dark data\" ${cite(1)}. A US study estimated that maintenance, and the losses linked to it, cost American manufacturers about $222 billion a year. Plants that relied more on predictive maintenance had 52.7% less unplanned downtime ${cite(2)}. The data that could prevent those stops is often there. People just cannot check it, so they do not act on it.`),
   P("**The idea.** Every number on a factory dashboard should come with a receipt, like the one you get at a shop till. The receipt traces the number back to the sensor readings behind it. It also records every repair made to the data along the way."),
   P(`**The proof so far.** I built a working version for a made-up forge shop with about 78,000 press strokes. Every number in it has a receipt. An AI assistant answers plain-English questions but cannot change anything without a second person's approval. A two-stage model spotted a wearing die that standard methods missed, and on a well-known public test it caught ${p2(tepAE)} of faults against ${p2(tepDP)}.`),
   P("**The plan.** Four bets that move this from a demo to a real production line. Each bet comes with a clear result that would prove it wrong, so every decision along the way is easy to explain."),
@@ -115,9 +115,9 @@ C.push(P("**Answers sit behind code.** The engineers who know the machines best 
 C.push(P("Slow faults make both problems worse. A die that wears a little with every stroke never trips a simple alarm. Often the first sign is a pile of scrap parts."));
 
 C.push(H1("2", "The idea is to give every number a receipt"));
-C.push(P(`My demo stores the factory as a knowledge graph ${cite(4)}. Think of it as a map of the factory that also remembers. It knows which machine sits on which line and which sensor is fitted to which machine. Every link carries a start date and an end date, so the map can show the factory exactly as it was on any past day.`));
-C.push(P(`Data climbs three floors in this map. Raw sensor files sit at the bottom. Cleaned data sits in the middle. Scores such as OEE sit at the top. Each score is linked to the exact files below it, following the ideas of the W3C provenance standard ${cite(5)}. That chain of links is the receipt (Fig. 1).`));
-C.push(...figure("ui.png", "The demo's web page. Clicking a score shows its receipt: the cleaned data and raw sensor files it came from, with what was repaired on the way.", 6.0));
+C.push(P(`My demo stores the factory as a knowledge graph ${cite(4)}, an idea that researchers have already studied for manufacturing ${cite(5)}. Think of it as a map of the factory that also remembers. It knows which machine sits on which line and which sensor is fitted to which machine. Every link carries a start date and an end date, so the map can show the factory exactly as it was on any past day.`));
+C.push(P(`Data climbs three floors in this map. Raw sensor files sit at the bottom. Cleaned data sits in the middle. Scores such as OEE sit at the top. Each score is linked to the exact files below it. That chain of links is the receipt (Fig. 1).`));
+C.push(...figure("ui.png", "The demo's web page. Tracing a score shows its receipt, down to the raw sensor files behind it.", 4.6));
 C.push(...table("What the demo does", ["Part", "In plain words", "Evidence"], [
   ["Map with a memory", "Ask \"what did line 1 look like on 3 December?\" and get the right answer, even after machines have moved.", "10 automatic checks for broken or missing links, all passing"],
   ["Receipts", "Every score links back to the sensor and file it came from.", "52 automated tests"],
@@ -137,10 +137,10 @@ C.push(H1("4", "The model wins clearly on slow faults and loses where data is th
 C.push(P(`I compared the two-stage model with the standard methods used in industry, called PCA and dynamic PCA (DPCA) ${cite(7)}. To keep the contest fair, every method was allowed the same false-alarm rate of 1 in 100 normal readings. I repeated each test with different random starting points and report the average.`));
 C.push(...table("Main results", ["Test data", "Two-stage model", "Best standard method", "What it shows"], [
   ["Made-up forging data (score out of 1)", pmsd(F.AE2.f1), f2(F.DPCA.f1.mean), "Only method that spotted the die wear"],
-  ["Chemical plant benchmark, large set " + cite(8) + ", " + cite(9), p2(tepAE), p2(tepDP), "Clear win on data I did not make"],
-  ["Chemical plant benchmark, small set " + cite(10), p2(B.AE2.mean_fdr_at_far1_excl_3_9_15.mean), p2(B.DPCA.mean_fdr_at_far1_excl_3_9_15.mean), "Loses when training data is scarce"],
-  ["Real sensors on a water pump test rig " + cite(11) + " (score out of 1)", pmsd(S.AE2.f1), f2(S.DPCA.f1.mean), "No better than the standard method"],
-], [3.2, 1.5, 1.6, 3], { shadeFirst: true, note: "Percentages are the share of faults caught. \"Score out of 1\" is the F1 score, which weighs faults caught against false alarms. The large and small sets are two releases of the Tennessee Eastman benchmark. ± shows how much results varied between repeat runs." }));
+  ["Chemical plant benchmark, large set " + cite(8), p2(tepAE), p2(tepDP), "Clear win on data I did not make"],
+  ["Chemical plant benchmark, small set " + cite(8), p2(B.AE2.mean_fdr_at_far1_excl_3_9_15.mean), p2(B.DPCA.mean_fdr_at_far1_excl_3_9_15.mean), "Loses when training data is scarce"],
+  ["Real sensors on a water pump test rig (score out of 1)", pmsd(S.AE2.f1), f2(S.DPCA.f1.mean), "No better than the standard method"],
+], [3.2, 1.5, 1.6, 3], { shadeFirst: true, note: "Percentages are the share of faults caught. \"Score out of 1\" is the F1 score, which weighs faults caught against false alarms. The large and small sets are two releases of the Tennessee Eastman benchmark. ± shows how much results varied between repeat runs. The datasets are listed under Data sources, after the references." }));
 C.push(P(`The gap is widest on slow faults. In the forging data, the two-stage model caught ${p2(pf("AE2", "die_wear"))} of die-wear strokes and ${p2(pf("AE2", "thermocouple_drift"))} of loose-sensor strokes. No other method caught more than ${p2(slowBest)} of either.`));
 C.push(P("The two weaker results matter just as much. With only 500 normal readings to learn from, the model lost to DPCA. On the real water pump, normal readings drift as the water warms up, and every method raised many false alarms. My reading is simple. This model is worth using where normal data is plentiful and faults build up slowly. Elsewhere, the simpler method should stay."));
 
@@ -184,19 +184,23 @@ C.push(P("The demo code and its test results are already published, so anyone ca
 C.push(new Paragraph({ keepNext: true, spacing: { before: 280, after: 120 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: NAVY, space: 4 } },
   children: [new TextRun({ text: "References", font: FONT, size: 26, bold: true, color: NAVY })] }));
 [
-  "Seagate Technology, \"Seagate's Rethink Data report reveals that 68 percent of data available to businesses goes unleveraged,\" press release, Jul. 2020. [Online]. Available: https://www.seagate.com/news/news-archive/seagates-rethink-data-report-reveals-that-68-percent-of-data-available-to-businesses-goes-unleveraged-pr-master/",
-  "Siemens AG, \"The true cost of downtime 2024,\" white paper, 2024. [Online]. Available: https://assets.new.siemens.com/siemens/assets/api/uuid:1b43afb5-2d07-47f7-9eb7-893fe7d0bc59/TCOD-2024_original.pdf",
-  "S. Nakajima, *Introduction to TPM: Total Productive Maintenance*. Cambridge, MA, USA: Productivity Press, 1988.",
+  "A. Corallo, A. M. Crespino, V. Del Vecchio, M. Lazoi, and M. Marra, \"Understanding and defining dark data for the manufacturing industry,\" *IEEE Trans. Eng. Manage.*, vol. 70, pp. 700–712, 2023.",
+  "D. Thomas and B. Weiss, \"Maintenance costs and advanced maintenance techniques in manufacturing machinery: Survey and analysis,\" *Int. J. Prognostics Health Manage.*, vol. 12, no. 1, 2021, doi: 10.36001/ijphm.2021.v12i1.2883.",
+  "L. del C. Ng Corrales, M. P. Lambán, M. E. Hernandez Korner, and J. Royo, \"Overall equipment effectiveness: Systematic literature review and overview of different approaches,\" *Appl. Sci.*, vol. 10, no. 18, Art. no. 6469, 2020, doi: 10.3390/app10186469.",
   "A. Hogan *et al.*, \"Knowledge graphs,\" *ACM Comput. Surv.*, vol. 54, no. 4, pp. 1–37, 2021.",
-  "L. Moreau and P. Missier, Eds., \"PROV-DM: The PROV data model,\" W3C Recommendation, Apr. 2013.",
-  "G. E. Hinton and R. R. Salakhutdinov, \"Reducing the dimensionality of data with neural networks,\" *Science*, vol. 313, no. 5786, pp. 504–507, 2006.",
-  "W. Ku, R. H. Storer, and C. Georgakis, \"Disturbance detection and isolation by dynamic principal component analysis,\" *Chemom. Intell. Lab. Syst.*, vol. 30, no. 1, pp. 179–196, 1995.",
-  "J. J. Downs and E. F. Vogel, \"A plant-wide industrial process control problem,\" *Comput. Chem. Eng.*, vol. 17, no. 3, pp. 245–255, 1993.",
-  "C. A. Rieth, B. D. Amsel, R. Tran, and M. B. Cook, \"Additional Tennessee Eastman process simulation data for anomaly detection evaluation,\" Harvard Dataverse, 2017, doi: 10.7910/DVN/6C3JR1.",
-  "L. H. Chiang, E. L. Russell, and R. D. Braatz, *Fault Detection and Diagnosis in Industrial Systems*. London, U.K.: Springer, 2001.",
-  "I. D. Katser and V. O. Kozitsin, \"Skoltech Anomaly Benchmark (SKAB),\" Kaggle, 2020, doi: 10.34740/KAGGLE/DSV/1693952.",
+  "G. Buchgeher, D. Gabauer, J. Martinez-Gil, and L. Ehrlinger, \"Knowledge graphs in manufacturing and production: A systematic literature review,\" *IEEE Access*, vol. 9, pp. 55537–55554, 2021, doi: 10.1109/ACCESS.2021.3070395.",
+  "G. Pang, C. Shen, L. Cao, and A. van den Hengel, \"Deep learning for anomaly detection: A review,\" *ACM Comput. Surv.*, vol. 54, no. 2, pp. 1–38, 2021, doi: 10.1145/3439950.",
+  "N. Md Nor, C. R. Che Hassan, and M. A. Hussain, \"A review of data-driven fault detection and diagnosis methods: Applications in chemical process systems,\" *Rev. Chem. Eng.*, vol. 36, no. 4, 2020, doi: 10.1515/revce-2017-0069.",
+  "C. Reinartz, M. Kulahci, and O. Ravn, \"An extended Tennessee Eastman simulation dataset for fault-detection and decision support systems,\" *Comput. Chem. Eng.*, vol. 149, Art. no. 107281, 2021.",
 ].forEach((t, i) => C.push(new Paragraph({ spacing: { after: 60 }, indent: { left: 440, hanging: 440 },
   children: [new TextRun({ text: `[${i + 1}]\t`, font: FONT, size: 18 }), ...runs(t, { size: 18 })] })));
+
+C.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 80 }, children: [new TextRun({ text: "Data sources", font: FONT, size: 22, bold: true, color: NAVY })] }));
+[
+  "Tennessee Eastman, large set: C. A. Rieth, B. D. Amsel, R. Tran, and M. B. Cook, Harvard Dataverse, doi: 10.7910/DVN/6C3JR1.",
+  "Tennessee Eastman, small set: the original data released by the Braatz group with their fault-detection textbook (Springer).",
+  "Water pump test rig: I. D. Katser and V. O. Kozitsin, Skoltech Anomaly Benchmark (SKAB), Kaggle, 2020, doi: 10.34740/KAGGLE/DSV/1693952.",
+].forEach((t) => C.push(new Paragraph({ spacing: { after: 40 }, children: runs(t, { size: 18 }) })));
 
 const doc = new Document({
   creator: "Devjyoti Das", title: "Research plan: a receipt for every number",
@@ -209,5 +213,5 @@ const doc = new Document({
     children: C,
   }],
 });
-const out = path.join(ROOT, "docs", "research_plan.docx");
+const out = process.env.PLAN_OUT || path.join(ROOT, "docs", "research_plan.docx");
 Packer.toBuffer(doc).then((b) => { fs.writeFileSync(out, b); console.log(`wrote ${out} (${(b.length / 1024).toFixed(0)} KB)`); });

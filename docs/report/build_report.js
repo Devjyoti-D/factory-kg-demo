@@ -231,7 +231,7 @@ C.push(...table("nl2cypher", "Natural-language to Cypher accuracy (offline trans
   ["Out of scope (must be refused)", kinds.unsupported.n, kinds.unsupported.correct, pct(kinds.unsupported.correct / kinds.unsupported.n, 0)],
   ["**All**", NL.n, NL.correct, pct(NL.correct / NL.n, 0)],
 ], [4, 1, 1, 1], { note: "A case counts as correct when the predicted query returns the same answer as the reference query (extra columns are allowed). Writes are compared by their dry-run counts. The six misses are wordings the rules do not know, such as \"relocate\" instead of \"move\". The Claude translator was not scored because I had no API credentials at the time; the script supports it with `--translator llm`." }));
-C.push(...figure("ui.png", "The web page. Left: the assets on line 1 on 13 December, with the die and its sensors. Centre: what P-201's OEE is built from, and where its latest value came from, down to the raw files and their checksums. Right: the assistant, with a change request waiting for a second person.", 6.3));
+C.push(...figure("ui.png", "The web page. Top left: the assets on line 1 on 13 December, with the die and its sensors. Top right: what P-201's OEE is built from, and the raw files behind its latest value, with their checksums. Below: an answered question, and a change request waiting for a second person.", 5.4));
 
 // ---------------- III. Data
 C.push(H1("III. Data and Exploratory Analysis"));
