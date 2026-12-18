@@ -1,0 +1,838 @@
+{
+ "8": [
+  {
+   "overall": {
+    "tp": 5429,
+    "fp": 207,
+    "fn": 13613,
+    "tn": 29375,
+    "precision": 0.9632718239886444,
+    "recall": 0.2851066064489024,
+    "f1": 0.43998703298484476,
+    "far": 0.006997498478804679,
+    "mar": 0.7148933935510976,
+    "roc_auc": 0.8891721022680394,
+    "pr_auc": 0.8583043757406869
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.5381944444444444,
+     "roc_auc": 0.8790281745092736,
+     "pr_auc": 0.3340955739866201
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9996515412038365,
+     "pr_auc": 0.8673228676750167
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.3284313725490196,
+     "roc_auc": 0.8605331507898947,
+     "pr_auc": 0.1492225259742656
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9996281522547495,
+     "pr_auc": 0.8465569793750698
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.12847804223935635,
+     "roc_auc": 0.8919807684466592,
+     "pr_auc": 0.7673677432158603
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.5266881028938907,
+     "roc_auc": 0.8781246677989853,
+     "pr_auc": 0.7555561871956239
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": 227,
+     "wear_at_detection": 0.04194893617021277
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 3674,
+    "fp": 278,
+    "fn": 15368,
+    "tn": 29304,
+    "precision": 0.9296558704453441,
+    "recall": 0.1929419178657704,
+    "f1": 0.3195616247716796,
+    "far": 0.009397606652694205,
+    "mar": 0.8070580821342296,
+    "roc_auc": 0.8680577606645734,
+    "pr_auc": 0.8219666968997827
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.4861111111111111,
+     "roc_auc": 0.8758376551243623,
+     "pr_auc": 0.28939770842587653
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9996875382582907,
+     "pr_auc": 0.8771440532273722
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.2696078431372549,
+     "roc_auc": 0.8408977173453385,
+     "pr_auc": 0.10304919595666322
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9996281522547495,
+     "pr_auc": 0.8465569793750699
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.10308414347971841,
+     "roc_auc": 0.8840675978699117,
+     "pr_auc": 0.7411604572353879
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.29758842443729905,
+     "roc_auc": 0.8294556158792139,
+     "pr_auc": 0.626101252582602
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": 175,
+     "wear_at_detection": 0.0415063829787234
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 4790,
+    "fp": 258,
+    "fn": 14252,
+    "tn": 29324,
+    "precision": 0.9488906497622821,
+    "recall": 0.25154920701606975,
+    "f1": 0.39767538397675384,
+    "far": 0.008721519843147861,
+    "mar": 0.7484507929839302,
+    "roc_auc": 0.8824218608284995,
+    "pr_auc": 0.8446842384100942
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.6180555555555556,
+     "roc_auc": 0.9139572722526462,
+     "pr_auc": 0.3984063463587785
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9996807773901953,
+     "pr_auc": 0.8731191901560658
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.2696078431372549,
+     "roc_auc": 0.8222121195851744,
+     "pr_auc": 0.08846893150424329
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9996281522547494,
+     "pr_auc": 0.8465569793750699
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.21463291987931613,
+     "roc_auc": 0.9097316267969988,
+     "pr_auc": 0.7998254842932361
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.2569131832797428,
+     "roc_auc": 0.8230460765117225,
+     "pr_auc": 0.6062563273306255
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": 175,
+     "wear_at_detection": 0.0415063829787234
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  }
+ ],
+ "32": [
+  {
+   "overall": {
+    "tp": 6986,
+    "fp": 283,
+    "fn": 12056,
+    "tn": 29299,
+    "precision": 0.9610675471178979,
+    "recall": 0.36687322760214264,
+    "f1": 0.5310326479419254,
+    "far": 0.009566628355080792,
+    "mar": 0.6331267723978573,
+    "roc_auc": 0.8890158783542517,
+    "pr_auc": 0.8501280208965831
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.5381944444444444,
+     "roc_auc": 0.894820376880836,
+     "pr_auc": 0.3336118077740569
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998653308165849,
+     "pr_auc": 0.9202535672132945
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.31862745098039214,
+     "roc_auc": 0.7945114510546292,
+     "pr_auc": 0.1515996971471191
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9272097265186979
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.3166275561515253,
+     "roc_auc": 0.9004001159592001,
+     "pr_auc": 0.786049395690872
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.41639871382636656,
+     "roc_auc": 0.862914997192392,
+     "pr_auc": 0.6759853605410517
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": 2036,
+     "wear_at_detection": 0.05737872340425533
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 10139,
+    "fp": 375,
+    "fn": 8903,
+    "tn": 29207,
+    "precision": 0.9643332699258133,
+    "recall": 0.5324545740993593,
+    "f1": 0.686087427256733,
+    "far": 0.012676627678993984,
+    "mar": 0.46754542590064074,
+    "roc_auc": 0.9252163690820737,
+    "pr_auc": 0.8964677386202752
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.5104166666666666,
+     "roc_auc": 0.8825485796542943,
+     "pr_auc": 0.27155346743704084
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9191724861322135
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.28921568627450983,
+     "roc_auc": 0.780732122475114,
+     "pr_auc": 0.09475996421573679
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9272097265186978
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.6180020113979215,
+     "roc_auc": 0.970086854433705,
+     "pr_auc": 0.898414546737852
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.347427652733119,
+     "roc_auc": 0.8410778497656848,
+     "pr_auc": 0.6249145457686623
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": 175,
+     "wear_at_detection": 0.0415063829787234
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 6879,
+    "fp": 315,
+    "fn": 12163,
+    "tn": 29267,
+    "precision": 0.9562135112593828,
+    "recall": 0.3612540699506354,
+    "f1": 0.5243939624942826,
+    "far": 0.010648367250354946,
+    "mar": 0.6387459300493645,
+    "roc_auc": 0.8936823694390698,
+    "pr_auc": 0.8540106538128299
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.625,
+     "roc_auc": 0.916167289699442,
+     "pr_auc": 0.4149532724006049
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9191724861322135
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.27450980392156865,
+     "roc_auc": 0.7571786168324404,
+     "pr_auc": 0.0891442545535548
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9272097265186978
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.3437814280925243,
+     "roc_auc": 0.9199461003786515,
+     "pr_auc": 0.8102908063953351
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.34453376205787783,
+     "roc_auc": 0.8399414804475043,
+     "pr_auc": 0.6283180993676037
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": 181,
+     "wear_at_detection": 0.04155744680851064
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  }
+ ],
+ "128": [
+  {
+   "overall": {
+    "tp": 10636,
+    "fp": 647,
+    "fn": 8406,
+    "tn": 28935,
+    "precision": 0.9426570947443056,
+    "recall": 0.5585547736582291,
+    "f1": 0.701467436108821,
+    "far": 0.021871408288824286,
+    "mar": 0.44144522634177086,
+    "roc_auc": 0.9206302578380356,
+    "pr_auc": 0.9039562092288088
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.5416666666666666,
+     "roc_auc": 0.8387005353292919,
+     "pr_auc": 0.40213490926746537
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998653308165849,
+     "pr_auc": 0.9202535672132945
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.3333333333333333,
+     "roc_auc": 0.7561518928442177,
+     "pr_auc": 0.21207051446617825
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9272097265186978
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.5755950385517935,
+     "roc_auc": 0.958079788975243,
+     "pr_auc": 0.9007001521893325
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.5057877813504823,
+     "roc_auc": 0.8529077656722248,
+     "pr_auc": 0.7195069941849864
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 10589,
+    "fp": 678,
+    "fn": 8453,
+    "tn": 28904,
+    "precision": 0.9398242655542736,
+    "recall": 0.5560865455309316,
+    "f1": 0.6987363489392591,
+    "far": 0.02291934284362112,
+    "mar": 0.4439134544690684,
+    "roc_auc": 0.9232790272751852,
+    "pr_auc": 0.9023136181023295
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.5208333333333334,
+     "roc_auc": 0.8385161960351265,
+     "pr_auc": 0.38521437199896347
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9191724861322135
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.28921568627450983,
+     "roc_auc": 0.7442029698770185,
+     "pr_auc": 0.17942598665016438
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9272097265186978
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.6408816627556152,
+     "roc_auc": 0.9676869771560398,
+     "pr_auc": 0.9098645359867353
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.3754019292604502,
+     "roc_auc": 0.8429874553288141,
+     "pr_auc": 0.6688062037076017
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 12395,
+    "fp": 689,
+    "fn": 6647,
+    "tn": 28893,
+    "precision": 0.9473402629165393,
+    "recall": 0.6509295242096419,
+    "f1": 0.7716491315445433,
+    "far": 0.02329119058887161,
+    "mar": 0.3490704757903581,
+    "roc_auc": 0.9322801536794101,
+    "pr_auc": 0.9163513583724215
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.6388888888888888,
+     "roc_auc": 0.8871763117023116,
+     "pr_auc": 0.4838639088329005
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380906,
+     "pr_auc": 0.9191724861322135
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.3235294117647059,
+     "roc_auc": 0.7122379003660149,
+     "pr_auc": 0.14361608607353818
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380906,
+     "pr_auc": 0.9272097265186979
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.7369259135098893,
+     "roc_auc": 0.9736029492207583,
+     "pr_auc": 0.9300969627994795
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.47491961414790995,
+     "roc_auc": 0.8579901613064866,
+     "pr_auc": 0.6928872351227401
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": 290,
+     "wear_at_detection": 0.04248510638297873
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  }
+ ],
+ "256": [
+  {
+   "overall": {
+    "tp": 11525,
+    "fp": 833,
+    "fn": 7517,
+    "tn": 28749,
+    "precision": 0.9325942709176243,
+    "recall": 0.6052410461086021,
+    "f1": 0.7340764331210191,
+    "far": 0.0281590156176053,
+    "mar": 0.3947589538913979,
+    "roc_auc": 0.9197062926511735,
+    "pr_auc": 0.9130956637066981
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.5416666666666666,
+     "roc_auc": 0.8244078136854994,
+     "pr_auc": 0.4444448005506394
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998653308165849,
+     "pr_auc": 0.9202535672132945
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.3333333333333333,
+     "roc_auc": 0.7317881601291722,
+     "pr_auc": 0.2528023703157593
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380906,
+     "pr_auc": 0.9272097265186978
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.655045256453235,
+     "roc_auc": 0.961247071810913,
+     "pr_auc": 0.9271471593926662
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.49630225080385854,
+     "roc_auc": 0.8454640906599804,
+     "pr_auc": 0.719353396227025
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 11408,
+    "fp": 330,
+    "fn": 7634,
+    "tn": 29252,
+    "precision": 0.9718861816323053,
+    "recall": 0.5990967335363933,
+    "f1": 0.7412605588044185,
+    "far": 0.011155432357514705,
+    "mar": 0.40090326646360674,
+    "roc_auc": 0.9241291641872025,
+    "pr_auc": 0.9139241370213944
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.5208333333333334,
+     "roc_auc": 0.8343910101112538,
+     "pr_auc": 0.41688275245518824
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9191724861322135
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.29901960784313725,
+     "roc_auc": 0.7369849146473544,
+     "pr_auc": 0.19736930792048263
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9272097265186978
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.6594870935300033,
+     "roc_auc": 0.9657447758581842,
+     "pr_auc": 0.929773936545486
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.47106109324758844,
+     "roc_auc": 0.8497435951644359,
+     "pr_auc": 0.7031594045800824
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  },
+  {
+   "overall": {
+    "tp": 10987,
+    "fp": 610,
+    "fn": 8055,
+    "tn": 28972,
+    "precision": 0.9474001897042339,
+    "recall": 0.5769877113748556,
+    "f1": 0.7171905088286171,
+    "far": 0.020620647691163545,
+    "mar": 0.4230122886251444,
+    "roc_auc": 0.9145742010102162,
+    "pr_auc": 0.9069890826533229
+   },
+   "per_fault": {
+    "cold_billet": {
+     "n": 288,
+     "recall": 0.6284722222222222,
+     "roc_auc": 0.8784660012845649,
+     "pr_auc": 0.5395585218894231
+    },
+    "misplaced_billet": {
+     "n": 185,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9191724861322135
+    },
+    "lube_failure": {
+     "n": 204,
+     "recall": 0.30392156862745096,
+     "roc_auc": 0.7047072378407113,
+     "pr_auc": 0.18031498992842176
+    },
+    "hydraulic_dip": {
+     "n": 213,
+     "recall": 1.0,
+     "roc_auc": 0.9998647826380908,
+     "pr_auc": 0.9272097265186978
+    },
+    "die_wear": {
+     "n": 11932,
+     "recall": 0.6451558833389206,
+     "roc_auc": 0.9609875727855725,
+     "pr_auc": 0.927815700586995
+    },
+    "thermocouple_drift": {
+     "n": 6220,
+     "recall": 0.4257234726688103,
+     "roc_auc": 0.8286356187748655,
+     "pr_auc": 0.6721944733131081
+    }
+   },
+   "delays": {
+    "die_wear": {
+     "press": "P-201",
+     "day": "2026-12-09",
+     "onset_stroke": 1,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    },
+    "thermocouple_drift": {
+     "press": "P-101",
+     "day": "2026-12-10",
+     "onset_stroke": 2231,
+     "delay_strokes": null,
+     "wear_at_detection": null
+    }
+   }
+  }
+ ]
+}

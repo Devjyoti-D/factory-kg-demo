@@ -1,0 +1,7 @@
+{
+  "name": "forge-kg-report",
+  "private": true,
+  "description": "Builds docs/report/report.docx from results/*.json",
+  "scripts": { "build": "node build_report.js" },
+  "dependencies": { "docx": "^9.5.0" }
+}

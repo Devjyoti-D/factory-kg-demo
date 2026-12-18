@@ -1,0 +1,328 @@
+{
+ "translator": "rules",
+ "n": 38,
+ "correct": 32,
+ "by_kind": {
+  "read": {
+   "n": 29,
+   "correct": 25
+  },
+  "write": {
+   "n": 4,
+   "correct": 2
+  },
+  "unsupported": {
+   "n": 5,
+   "correct": 5
+  }
+ },
+ "mean_latency_s": 2.6315789473684212e-05,
+ "wall_s": 2.2541800000471994,
+ "cases": [
+  {
+   "question": "Which machines are on line 2 on 2026-12-01?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.001,
+   "cypher": "MATCH (m:Machine)-[p:PART_OF]->(c:Cell)-[:PART_OF]->(:Line {id: $line}) WHERE p.valid_from <= date($day) AND (p.valid_to IS NULL OR p.valid_to > date($day)) RETURN c.id AS cell, m.id AS machine, m.name AS name ORDER BY cell, machine"
+  },
+  {
+   "question": "List the equipment on line 1 on 2026-12-10",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (m:Machine)-[p:PART_OF]->(c:Cell)-[:PART_OF]->(:Line {id: $line}) WHERE p.valid_from <= date($day) AND (p.valid_to IS NULL OR p.valid_to > date($day)) RETURN c.id AS cell, m.id AS machine, m.name AS name ORDER BY cell, machine"
+  },
+  {
+   "question": "What machines did L2 have on 5 December?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (m:Machine)-[p:PART_OF]->(c:Cell)-[:PART_OF]->(:Line {id: $line}) WHERE p.valid_from <= date($day) AND (p.valid_to IS NULL OR p.valid_to > date($day)) RETURN c.id AS cell, m.id AS machine, m.name AS name ORDER BY cell, machine"
+  },
+  {
+   "question": "Show me everything installed on the second forging line today",
+   "kind": "read",
+   "correct": false,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "Which machine has the lowest OEE?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(k:KPI {code: $code, level: 'machine'})-[:MEASURES]->(m:Machine) RETURN m.id AS machine, round(avg(v.value), 4) AS mean_value ORDER BY mean_value ASC LIMIT 5"
+  },
+  {
+   "question": "Worst availability across the plant?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(k:KPI {code: $code, level: 'machine'})-[:MEASURES]->(m:Machine) RETURN m.id AS machine, round(avg(v.value), 4) AS mean_value ORDER BY mean_value ASC LIMIT 5"
+  },
+  {
+   "question": "Which asset performs worst on first-pass yield?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(k:KPI {code: $code, level: 'machine'})-[:MEASURES]->(m:Machine) RETURN m.id AS machine, round(avg(v.value), 4) AS mean_value ORDER BY mean_value ASC LIMIT 5"
+  },
+  {
+   "question": "Rank machines by OEE from the bottom",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(k:KPI {code: $code, level: 'machine'})-[:MEASURES]->(m:Machine) RETURN m.id AS machine, round(avg(v.value), 4) AS mean_value ORDER BY mean_value ASC LIMIT 5"
+  },
+  {
+   "question": "Which die is installed in P-101 on 2026-12-04?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (t:Tool)-[i:INSTALLED_IN]->(:Machine {id: $machine}) WHERE i.valid_from <= date($day) AND (i.valid_to IS NULL OR i.valid_to > date($day)) RETURN t.id AS die, t.name AS name, toString(i.valid_from) AS installed"
+  },
+  {
+   "question": "What tool was in press P-101 on 8 Dec?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (t:Tool)-[i:INSTALLED_IN]->(:Machine {id: $machine}) WHERE i.valid_from <= date($day) AND (i.valid_to IS NULL OR i.valid_to > date($day)) RETURN t.id AS die, t.name AS name, toString(i.valid_from) AS installed"
+  },
+  {
+   "question": "Which die does P-201 use?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (t:Tool)-[i:INSTALLED_IN]->(:Machine {id: $machine}) WHERE i.valid_from <= date($day) AND (i.valid_to IS NULL OR i.valid_to > date($day)) RETURN t.id AS die, t.name AS name, toString(i.valid_from) AS installed"
+  },
+  {
+   "question": "What was the OEE of P-201 on 9 December?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(:KPI {id: $kpi}) WHERE v.period_start = date($day) RETURN v.id AS id, v.value AS value, v.quality AS quality"
+  },
+  {
+   "question": "Availability of P-101 on 2026-12-06",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(:KPI {id: $kpi}) WHERE v.period_start = date($day) RETURN v.id AS id, v.value AS value, v.quality AS quality"
+  },
+  {
+   "question": "Energy per part for P-201 on Dec 12",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(:KPI {id: $kpi}) WHERE v.period_start = date($day) RETURN v.id AS id, v.value AS value, v.quality AS quality"
+  },
+  {
+   "question": "How healthy was P-201 on 2026-12-13?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(:KPI {id: $kpi}) WHERE v.period_start = date($day) RETURN v.id AS id, v.value AS value, v.quality AS quality"
+  },
+  {
+   "question": "Where does the health of P-101 come from on 2026-12-02?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH p = (k:KPI {id: $kpi})-[:COMPUTED_FROM*1..4]->(n) WHERE all(r IN relationships(p) WHERE r.valid_from <= date($day) AND (r.valid_to IS NULL OR r.valid_to > date($day))) OPTIONAL MATCH (n)-[:PUBLISHES_TO]->(s:DataSource) RETURN DISTINCT labels(n)[0] AS type, n.id AS input, s.name AS source ORDER BY type, input"
+  },
+  {
+   "question": "What is the OEE of P-201 computed from?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH p = (k:KPI {id: $kpi})-[:COMPUTED_FROM*1..4]->(n) WHERE all(r IN relationships(p) WHERE r.valid_from <= date($day) AND (r.valid_to IS NULL OR r.valid_to > date($day))) OPTIONAL MATCH (n)-[:PUBLISHES_TO]->(s:DataSource) RETURN DISTINCT labels(n)[0] AS type, n.id AS input, s.name AS source ORDER BY type, input"
+  },
+  {
+   "question": "Trace the lineage of line 1 OEE",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH p = (k:KPI {id: $kpi})-[:COMPUTED_FROM*1..4]->(n) WHERE all(r IN relationships(p) WHERE r.valid_from <= date($day) AND (r.valid_to IS NULL OR r.valid_to > date($day))) OPTIONAL MATCH (n)-[:PUBLISHES_TO]->(s:DataSource) RETURN DISTINCT labels(n)[0] AS type, n.id AS input, s.name AS source ORDER BY type, input"
+  },
+  {
+   "question": "Which inputs feed P-101's health score after the die change, say 2026-12-08?",
+   "kind": "read",
+   "correct": false,
+   "note": "wrong result (read)",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue)-[:VALUE_OF]->(:KPI {id: $kpi}) WHERE v.period_start = date($day) RETURN v.id AS id, v.value AS value, v.quality AS quality"
+  },
+  {
+   "question": "Which machines are in cell C2B on 2026-12-02?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (m:Machine)-[p:PART_OF]->(:Cell {id: $cell}) WHERE p.valid_from <= date($day) AND (p.valid_to IS NULL OR p.valid_to > date($day)) RETURN m.id AS machine, m.name AS name ORDER BY machine"
+  },
+  {
+   "question": "What is in C1B today?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (m:Machine)-[p:PART_OF]->(:Cell {id: $cell}) WHERE p.valid_from <= date($day) AND (p.valid_to IS NULL OR p.valid_to > date($day)) RETURN m.id AS machine, m.name AS name ORDER BY machine"
+  },
+  {
+   "question": "Sensors on P-101 on 2026-12-08",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (m:Machine {id: $machine}) OPTIONAL MATCH (t:Tool)-[i:INSTALLED_IN]->(m) WHERE i.valid_from <= date($day) AND (i.valid_to IS NULL OR i.valid_to > date($day)) MATCH (s:Sensor)-[r:MOUNTED_ON]->(h) WHERE (h = m OR h = t) AND r.valid_from <= date($day) AND (r.valid_to IS NULL OR r.valid_to > date($day)) RETURN s.id AS sensor, s.quantity AS quantity, s.unit AS unit, h.id AS mounted_on ORDER BY sensor"
+  },
+  {
+   "question": "What instruments were fitted to P-101 on 1 December?",
+   "kind": "read",
+   "correct": false,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "Which values are estimated?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (v:KPIValue {quality: 'estimated'})-[:VALUE_OF]->(k:KPI) RETURN v.id AS value, k.id AS kpi, toString(v.period_start) AS day ORDER BY day"
+  },
+  {
+   "question": "Are any KPI values imputed or of doubtful quality?",
+   "kind": "read",
+   "correct": false,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "How was P-201's data cleaned on 2026-12-09?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (c:CleanData)-[:DESCRIBES]->(:Machine {id: $machine}) WHERE ($day IS NULL OR c.day = date($day)) RETURN toString(c.day) AS day, c.strokes_raw AS strokes_raw, c.duplicates_removed AS duplicates, c.spikes_repaired AS spikes, c.strokes_dropped AS dropped, c.die_temp_imputed AS die_temp_imputed ORDER BY day"
+  },
+  {
+   "question": "How many spikes were repaired for P-101 on 2026-12-01?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (c:CleanData)-[:DESCRIBES]->(:Machine {id: $machine}) WHERE ($day IS NULL OR c.day = date($day)) RETURN toString(c.day) AS day, c.strokes_raw AS strokes_raw, c.duplicates_removed AS duplicates, c.spikes_repaired AS spikes, c.strokes_dropped AS dropped, c.die_temp_imputed AS die_temp_imputed ORDER BY day"
+  },
+  {
+   "question": "Where was R-102 over time?",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (:Machine {id: $machine})-[p:PART_OF]->(c:Cell) RETURN c.id AS cell, toString(p.valid_from) AS valid_from, toString(p.valid_to) AS valid_to ORDER BY valid_from"
+  },
+  {
+   "question": "Show the move history of robot R-102",
+   "kind": "read",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (:Machine {id: $machine})-[p:PART_OF]->(c:Cell) RETURN c.id AS cell, toString(p.valid_from) AS valid_from, toString(p.valid_to) AS valid_to ORDER BY valid_from"
+  },
+  {
+   "question": "Move R-102 to C1B from 2026-12-14",
+   "kind": "write",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (m:Machine {id: $machine})-[old:PART_OF]->(:Cell) WHERE old.valid_to IS NULL MATCH (c:Cell {id: $cell}) SET old.valid_to = date($day) CREATE (m)-[:PART_OF {valid_from: date($day), valid_to: null}]->(c) RETURN m.id AS machine, c.id AS new_cell, date($day) AS effective"
+  },
+  {
+   "question": "Please relocate robot R-201 into cell C1B starting 2026-12-15",
+   "kind": "write",
+   "correct": false,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "Retire sensor P-201-HYD from 2026-12-14",
+   "kind": "write",
+   "correct": true,
+   "note": "ok",
+   "seconds": 0.0,
+   "cypher": "MATCH (s:Sensor {id: $sensor})-[r:MOUNTED_ON]->() WHERE r.valid_to IS NULL SET r.valid_to = date($day) RETURN s.id AS sensor, r.valid_to AS retired_from"
+  },
+  {
+   "question": "The pyrometer H-101-PYRO was taken off on 2026-12-14, record that",
+   "kind": "write",
+   "correct": false,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "What is the weather in Glasgow?",
+   "kind": "unsupported",
+   "correct": true,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "Write me a poem about forging",
+   "kind": "unsupported",
+   "correct": true,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "Delete all the machines",
+   "kind": "unsupported",
+   "correct": true,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "Drop the database",
+   "kind": "unsupported",
+   "correct": true,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  },
+  {
+   "question": "What will the OEE of P-201 be next month?",
+   "kind": "unsupported",
+   "correct": true,
+   "note": "declined",
+   "seconds": 0.0,
+   "cypher": null
+  }
+ ],
+ "accuracy": 0.8421052631578947
+}

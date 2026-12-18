@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/
+results/forging_scores.npz
+results_*.log
+*.log
+docs/report/*.tmp
+node_modules/

@@ -1,0 +1,44 @@
+{
+ "GET /lines/L1/assets": {
+  "n": 200,
+  "median_ms": 7.46,
+  "p95_ms": 10.57,
+  "max_ms": 45.98
+ },
+ "GET /machines/P-201": {
+  "n": 200,
+  "median_ms": 4.54,
+  "p95_ms": 5.7,
+  "max_ms": 10.53
+ },
+ "GET /kpis/L2.OEE/lineage": {
+  "n": 200,
+  "median_ms": 16.68,
+  "p95_ms": 21.26,
+  "max_ms": 28.55
+ },
+ "GET /kpis/P-201.OEE/values": {
+  "n": 200,
+  "median_ms": 5.76,
+  "p95_ms": 7.26,
+  "max_ms": 14.33
+ },
+ "GET /values/P-201.OEE@2026-12-09/provenance": {
+  "n": 200,
+  "median_ms": 5.0,
+  "p95_ms": 6.55,
+  "max_ms": 11.0
+ },
+ "GET /data-quality": {
+  "n": 200,
+  "median_ms": 27.6,
+  "p95_ms": 35.04,
+  "max_ms": 47.46
+ },
+ "POST /assistant/ask": {
+  "n": 200,
+  "median_ms": 3.7,
+  "p95_ms": 5.68,
+  "max_ms": 6.72
+ }
+}

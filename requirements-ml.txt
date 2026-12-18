@@ -1,0 +1,10 @@
+# Anomaly-detection study, EDA and report figures.
+# Install PyTorch first for your GPU, e.g. CUDA 12.8:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# (CPU-only also works, just slower: pip install torch==2.11.0)
+-r requirements.txt
+pandas==3.1.2
+pyreadr==0.5.9
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
