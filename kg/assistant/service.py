@@ -96,8 +96,11 @@ class Assistant:
         if touched > MAX_IMPACT:
             return {**base, "status": "blocked",
                     "message": f"Proposed change would touch {touched} items (limit {MAX_IMPACT})."}
-        cr_id = "CR-" + uuid.uuid4().hex[:8].upper()
         impact_summary = {k: v for k, v in impact.items() if k != "rows" and v}
+        if not impact_summary:
+            return {**base, "status": "blocked",
+                    "message": "Nothing in the graph matches this change. Check the ids."}
+        cr_id = "CR-" + uuid.uuid4().hex[:8].upper()
         self.g.write("""
             CREATE (c:ChangeRequest {id: $id, status: 'pending', question: $q, cypher: $cypher,
                     params: $params, explanation: $expl, translator: $tr, impact: $impact,

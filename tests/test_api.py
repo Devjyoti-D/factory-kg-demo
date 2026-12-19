@@ -96,6 +96,13 @@ def test_cannot_review_own_request(client, reviewer):
     assert out.status_code == 403
 
 
+def test_change_that_matches_nothing_is_not_queued(client):
+    before = len(client.get("/change-requests").json())
+    r = client.post("/assistant/ask", json={"question": "Retire sensor P-999-HYD from 2026-12-14"}).json()
+    assert r["status"] == "blocked"
+    assert len(client.get("/change-requests").json()) == before
+
+
 class FakeLLM:
     """Stands in for the language model so we can test what happens when it misbehaves."""
     def __init__(self, cypher, intent="read"):
