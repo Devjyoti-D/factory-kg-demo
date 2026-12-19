@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+TODAY = date(2026, 12, 13)      # last day of the simulated data; "today" in every query
 
 
 def _load_dotenv() -> None:

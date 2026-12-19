@@ -69,18 +69,6 @@ class Graph:
     def write(self, cypher: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
         return self._run(WRITE_ACCESS, cypher, params, None)
 
-    def write_summary(self, cypher: str, params: dict[str, Any] | None = None) -> dict[str, int]:
-        """Run a write and return Neo4j's counters (nodes created, properties set, ...)."""
-        with self.driver.session(database=self.database, default_access_mode=WRITE_ACCESS) as s:
-            @unit_of_work(timeout=settings.query_timeout_s)
-            def work(tx):
-                summary = tx.run(cypher, params or {}).consume()
-                c = summary.counters
-                return {k: getattr(c, k) for k in (
-                    "nodes_created", "nodes_deleted", "relationships_created",
-                    "relationships_deleted", "properties_set", "labels_added")}
-            return s.execute_write(work)
-
     # ---- used by the human-approval workflow ------------------------------
     _COUNTERS = ("nodes_created", "nodes_deleted", "relationships_created",
                  "relationships_deleted", "properties_set", "labels_added", "labels_removed")

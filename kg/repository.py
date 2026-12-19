@@ -180,16 +180,9 @@ class Repository:
                 del c[k]
         return {**r["value"], "kpi": r["kpi"], "runs": r["runs"], "cleaned": cleaned}
 
-    def worst_kpi(self, code: str, start: date, end: date, n: int = 5) -> list[dict[str, Any]]:
-        return self.g.read("""
-            MATCH (v:KPIValue)-[:VALUE_OF]->(k:KPI {code: $code, level: 'machine'})-[:MEASURES]->(m:Machine)
-            WHERE v.period_start >= $start AND v.period_start <= $end
-            RETURN m.id AS machine, round(avg(v.value), 4) AS mean, count(v) AS days
-            ORDER BY mean ASC LIMIT $n""", {"code": code, "start": start, "end": end, "n": n})
-
     # --------------------------------------------------------------- quality
     def data_quality(self) -> dict[str, Any]:
-        """Checks the panel would ask about: is every number traceable through the
+        """Is every number traceable through the
         layers, are validity intervals well formed, and does each asset have exactly
         one parent at a time?"""
         one = lambda q: self.g.read(q)[0]

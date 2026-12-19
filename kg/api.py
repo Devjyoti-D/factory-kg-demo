@@ -15,10 +15,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .assistant.service import Assistant, ReviewError
+from .config import TODAY
 from .db import Graph
 from .repository import Repository
 
-TODAY = date(2026, 12, 13)          # last day of the synthetic data
 STATIC = Path(__file__).parent / "static"
 
 
@@ -33,8 +33,7 @@ app = FastAPI(
     title="Factory knowledge graph (personal demo, synthetic data)",
     version="1.0.0",
     description="Asset hierarchy, KPI lineage and an LLM assistant whose changes need human "
-                "approval. All factory data is fictional; Line 3 replays the public Tennessee "
-                "Eastman benchmark.",
+                "approval. All factory data is fictional.",
     lifespan=lifespan,
 )
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -54,7 +53,7 @@ def assistant(g: Graph = Depends(graph)) -> Assistant:
     return app.state.assistant
 
 
-AsOf = Query(None, description="Date (YYYY-MM-DD) to evaluate validity intervals on. Default: 2026-12-13")
+AsOf = Query(None, description="Date (YYYY-MM-DD) to evaluate validity intervals on. Default: " + TODAY.isoformat())
 
 
 def _found(x, what: str):
@@ -71,7 +70,8 @@ def ui():
 
 @app.get("/health", tags=["system"])
 def health(g: Graph = Depends(graph)):
-    return {"status": "ok" if g.ping() else "degraded", "neo4j": g.ping()}
+    up = g.ping()
+    return {"status": "ok" if up else "degraded", "neo4j": up}
 
 
 @app.get("/stats", tags=["system"])

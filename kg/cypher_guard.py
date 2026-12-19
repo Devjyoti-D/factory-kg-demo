@@ -34,10 +34,6 @@ class Verdict:
     kind: str                      # read | write | forbidden
     reasons: list[str] = field(default_factory=list)
 
-    @property
-    def ok_to_run_now(self) -> bool:
-        return self.kind == "read"
-
 
 def _strip(cypher: str) -> str:
     """Remove comments and quoted text so keywords inside strings are ignored."""

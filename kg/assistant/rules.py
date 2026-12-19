@@ -9,9 +9,10 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from .. import config
 from .types import Translation
 
-TODAY = "2026-12-13"
+TODAY = config.TODAY.isoformat()
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
