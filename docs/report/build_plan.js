@@ -120,7 +120,7 @@ C.push(P(`Data climbs three floors in this map. Raw sensor files sit at the bott
 C.push(...figure("ui.png", "The demo's web page. Tracing a score shows its receipt, down to the raw sensor files behind it.", 4.6));
 C.push(...table("What the demo does", ["Part", "In plain words", "Evidence"], [
   ["Map with a memory", "Ask \"what did line 1 look like on 3 December?\" and get the right answer, even after machines have moved.", "10 automatic checks for broken or missing links, all passing"],
-  ["Receipts", "Every score links back to the sensor and file it came from.", "52 automated tests"],
+  ["Receipts", "Every score links back to the sensor and file it came from.", "64 automated tests"],
   ["Fast answers", "A small web service lets other programs ask the map questions.", `Typical answers in under ${latCap} thousandths of a second`],
   ["Two-key assistant", "The AI can read but not write. A change is tried out on a copy first, then waits for a different person to approve it. Risky commands are blocked by ordinary code.", `${NL.correct} of ${NL.n} test questions right (${p2(NL.correct / NL.n)})`],
   ["Early-warning model", `A two-stage autoencoder ${cite(6)} learns what a normal press stroke looks like, then looks for patterns across many strokes in a row.`, "Results in Section 4"],
