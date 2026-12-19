@@ -1,6 +1,6 @@
 # Walkthrough: how each part works, in plain language
 
-This is the version to read before explaining the project to someone. Each section says
+A plain-language tour of the code. Each section says
 what the part does, why it is built that way, and where the code is.
 
 ---
@@ -185,7 +185,7 @@ method, PCA included, gets exactly the same calibration, so the comparison is fa
 - **On SKAB**, real sensors with only ~400 normal rows per experiment, the methods are close
   and none is clearly best (see the report). Short, noisy experiments favour simple models.
 
-## 9. Questions a panel might ask, with short answers
+## 9. Design questions
 
 **Why Neo4j and not a relational database?**
 The core questions are variable-length paths (KPI → KPI → sensor → source) and "as of" a
@@ -200,7 +200,8 @@ The tests use a fake LLM that tries to `DROP` or to disguise a write as a read.
 **What if the dry run and the real write differ?**
 The approval re-runs the same Cypher and parameters in one transaction, together with the
 status change. If the data changed in between, the counts can differ; the stored dry-run
-impact is there for the reviewer to compare. A stricter version would re-check the impact
+impact is there for the reviewer to compare. The validity dates are checked again, so a
+change that has become impossible fails and nothing is written. A stricter version would re-check the impact
 and refuse if it changed.
 
 **Why a two-stage model rather than one big sequence model?**
