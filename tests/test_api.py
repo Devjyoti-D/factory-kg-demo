@@ -59,6 +59,11 @@ def test_assistant_read(client):
     assert r["status"] == "answered" and r["rows"][0]["die"] == "DIE-A17"
 
 
+def test_impossible_date_is_an_error_not_a_crash(client):
+    r = client.post("/assistant/ask", json={"question": "What was the OEE of P-201 on 31 November?"})
+    assert r.status_code == 200 and r.json()["status"] == "error"
+
+
 def test_change_waits_for_approval_then_applies(client):
     r = client.post("/assistant/ask", json={"question": "Move R-201 to C1B from 2026-12-14",
                                             "user": "operator"}).json()

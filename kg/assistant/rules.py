@@ -25,9 +25,14 @@ MACHINE = r"\b([PHRF]-\d{3})\b"
 
 
 def find_date(q: str) -> str | None:
+    """Return the first date in the question as YYYY-MM-DD, or None.
+
+    Raises ValueError for a date that doesn't exist (31 November). Returning None
+    there would make the caller fall back to today, which is worse than an error.
+    """
     m = re.search(r"(\d{4})-(\d{2})-(\d{2})", q)
     if m:
-        return m.group(0)
+        return date.fromisoformat(m.group(0)).isoformat()
     m = re.search(r"(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
                   r"(?:\s+(\d{4}))?", q, re.I)
     if m:

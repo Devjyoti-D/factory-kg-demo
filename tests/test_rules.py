@@ -10,6 +10,12 @@ def test_dates(text, expected):
     assert find_date(text) == expected
 
 
+@pytest.mark.parametrize("text", ["on 31 November", "Feb 30th", "on 2026-02-30"])
+def test_impossible_dates_raise(text):
+    with pytest.raises(ValueError):
+        find_date(text)
+
+
 @pytest.mark.parametrize("q,intent,params", [
     ("Which machines are on line 2 on 2026-12-01?", "read", {"line": "L2", "day": "2026-12-01"}),
     ("Which machine has the lowest OEE?", "read", {"code": "OEE"}),

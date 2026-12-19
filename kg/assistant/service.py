@@ -62,7 +62,10 @@ class Assistant:
     # ------------------------------------------------------------------- ask
     def ask(self, question: str, user: str = "anonymous") -> dict[str, Any]:
         started = time.perf_counter()
-        t = self.translate(question)
+        try:
+            t = self.translate(question)
+        except ValueError as e:         # e.g. "31 November"
+            return {"status": "error", "question": question, "message": f"Invalid date: {e}."}
         if t is None or t.intent == "unsupported" or not t.cypher:
             return {"status": "unsupported", "question": question,
                     "message": (t.explanation if t else None) or
