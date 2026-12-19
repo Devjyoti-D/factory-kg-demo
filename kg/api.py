@@ -135,7 +135,7 @@ def kpi_values(kpi_id: str, start: date | None = None, end: date | None = None,
 @app.get("/values/{value_id}/provenance", tags=["kpis"],
          summary="Where a single KPI value came from: datasets, checksums, source systems, run")
 def value_provenance(value_id: str, r: Repository = Depends(repo)):
-    return _found(r.value_provenance(value_id), "KPI value")
+    return _found(r.value_provenance(value_id.upper()), "KPI value")
 
 
 # ---------------------------------------------------------------- assistant

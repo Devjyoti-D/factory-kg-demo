@@ -36,6 +36,11 @@ def test_value_provenance_reaches_raw_layer(client):
     assert all(len(r["sha256"]) == 64 for r in clean["raw"])
 
 
+def test_ids_are_case_insensitive(client):
+    assert client.get("/values/p-201.oee@2026-12-09/provenance").status_code == 200
+    assert client.get("/kpis/p-201.oee/lineage").status_code == 200
+
+
 def test_kpi_values_are_ordered_and_filtered(client):
     v = client.get("/kpis/P-201.OEE/values").json()
     days = [x["period_start"] for x in v]
