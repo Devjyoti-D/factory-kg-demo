@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .db import Graph
+from .db import BAD_INTERVALS, Graph
 
 VALID = "{r}.valid_from <= $as_of AND ({r}.valid_to IS NULL OR {r}.valid_to > $as_of)"
 
@@ -214,9 +214,7 @@ class Repository:
             RETURN count(x) AS c""")["c"]
         q["sensors_with_no_raw_data"] = one("""
             MATCH (s:Sensor) WHERE NOT ()-[:RECORDED_BY]->(s) RETURN collect(s.id) AS ids""")["ids"]
-        q["inverted_intervals"] = one(
-            "MATCH ()-[r]->() WHERE r.valid_to IS NOT NULL AND r.valid_to <= r.valid_from "
-            "RETURN count(r) AS c")["c"]
+        q["inverted_intervals"] = one(BAD_INTERVALS)["c"]
         q["overlapping_parents"] = one("""
             MATCH (m)-[a:PART_OF|INSTALLED_IN]->(p1), (m)-[b:PART_OF|INSTALLED_IN]->(p2)
             WHERE elementId(a) < elementId(b) AND a.valid_from IS NOT NULL AND b.valid_from IS NOT NULL

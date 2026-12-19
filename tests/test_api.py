@@ -103,6 +103,25 @@ def test_change_that_matches_nothing_is_not_queued(client):
     assert len(client.get("/change-requests").json()) == before
 
 
+@pytest.mark.parametrize("day", ["2026-12-01", "2026-12-03"])
+def test_backdated_move_is_refused(client, day):
+    """R-102 joined its current cell on 3 December, so it can't leave on or before that day."""
+    r = client.post("/assistant/ask", json={"question": f"Move R-102 to C1B from {day}"}).json()
+    assert r["status"] == "error" and "start" in r["message"]
+    assert client.get("/data-quality").json()["inverted_intervals"] == 0
+
+
+def test_approval_rechecks_dates(client):
+    """Two moves queued together: applying the later one makes the earlier one invalid."""
+    def propose(day, cell):
+        return client.post("/assistant/ask", json={"question": f"Move R-101 to {cell} from {day}"}).json()["change_request"]
+    first, second = propose("2026-12-14", "C1B"), propose("2026-12-20", "C1C")
+    assert client.post(f"/change-requests/{second}/approve", json={"reviewer": "dd"}).status_code == 200
+    assert client.post(f"/change-requests/{first}/approve", json={"reviewer": "dd"}).status_code == 400
+    assert client.get(f"/change-requests/{first}").json()["status"] == "failed"
+    assert client.get("/data-quality").json()["inverted_intervals"] == 0
+
+
 class FakeLLM:
     """Stands in for the language model so we can test what happens when it misbehaves."""
     def __init__(self, cypher, intent="read"):

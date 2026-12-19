@@ -13,6 +13,20 @@ from neo4j import GraphDatabase, READ_ACCESS, WRITE_ACCESS, unit_of_work
 from .config import settings
 
 
+# valid_to is exclusive, so an interval that ends on or before its start covers no days
+BAD_INTERVALS = ("MATCH ()-[r]->() WHERE r.valid_to IS NOT NULL AND r.valid_to <= r.valid_from "
+                 "RETURN count(r) AS c")
+
+
+class IntervalError(ValueError):
+    """A change would leave a relationship that ends before it starts."""
+
+
+def _check_intervals(tx) -> None:
+    if tx.run(BAD_INTERVALS).single()["c"]:
+        raise IntervalError("the date is on or before the start of the link it would close")
+
+
 class Graph:
     def __init__(self, uri: str | None = None, user: str | None = None,
                  password: str | None = None, database: str | None = None):
@@ -79,6 +93,7 @@ class Graph:
                 result = tx.run(cypher, params or {})
                 rows = [r.data() for r in result]
                 c = result.consume().counters
+                _check_intervals(tx)
                 return {"rows": rows[:20], **{k: getattr(c, k) for k in self._COUNTERS}}
             finally:
                 tx.rollback()
@@ -88,5 +103,7 @@ class Graph:
         with self.driver.session(database=self.database, default_access_mode=WRITE_ACCESS) as s:
             @unit_of_work(timeout=settings.query_timeout_s)
             def work(tx):
-                return [[r.data() for r in tx.run(c, p)] for c, p in statements]
+                out = [[r.data() for r in tx.run(c, p)] for c, p in statements]
+                _check_intervals(tx)        # the graph may have changed since the dry run
+                return out
             return s.execute_write(work)
