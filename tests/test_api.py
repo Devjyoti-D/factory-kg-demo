@@ -88,6 +88,14 @@ def test_reject(client):
     assert hist[0]["valid_to"] is None                 # unchanged
 
 
+@pytest.mark.parametrize("reviewer", ["operator", "Operator", " operator "])
+def test_cannot_review_own_request(client, reviewer):
+    r = client.post("/assistant/ask", json={"question": "Retire sensor P-101-HYD from 2026-12-14",
+                                            "user": "operator"}).json()
+    out = client.post(f"/change-requests/{r['change_request']}/reject", json={"reviewer": reviewer})
+    assert out.status_code == 403
+
+
 class FakeLLM:
     """Stands in for the language model so we can test what happens when it misbehaves."""
     def __init__(self, cypher, intent="read"):

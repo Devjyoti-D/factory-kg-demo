@@ -164,9 +164,13 @@ class Assistant:
             raise ReviewError(404, f"No change request {cr_id}.")
         if cr["status"] != "pending":
             raise ReviewError(409, f"{cr_id} is already {cr['status']}.")
-        if cr.get("proposed_by") == reviewer:
+        if _same_person(cr.get("proposed_by"), reviewer):
             raise ReviewError(403, "You cannot approve or reject your own request.")
         return cr
+
+
+def _same_person(a: str | None, b: str | None) -> bool:
+    return (a or "").strip().casefold() == (b or "").strip().casefold()
 
 
 def _decode(c: dict[str, Any]) -> dict[str, Any]:
